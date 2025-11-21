@@ -13,6 +13,9 @@ class Book(models.Model):
     title = models.CharField(max_length=50)
     author = models.ManyToManyField(Author, related_name="books")
     page = models.PositiveIntegerField(default=150)
+    bio = models.TextField(blank=True, null=True)
+    created_at = models.DateField(blank=True, null=True)
+
 
     def __str__(self):
         return self.title
